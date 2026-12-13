@@ -1,3 +1,5 @@
+# NYC Taxi Data Pipeline - Modules 1-7
+
 ## 📖 Project Story
 
 This pipeline solves a real business problem: **NYC taxi operators need reliable daily revenue reports by borough**.
@@ -23,3 +25,11 @@ Initial `total_amount` bounds (0–10,000) caught 35,504 out-of-range records.
 Investigation revealed legitimate negative refunds and large airport surcharges.
 Bounds adjusted to -500 → 50,000 after domain research, reducing false positives
 while still catching true data entry errors (>50k or <-500).
+
+## 🏗️ Architecture
+
+![Pipeline Architecture](architecture.png)
+
+## Quick Start
+
+...
