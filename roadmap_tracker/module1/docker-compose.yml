@@ -1,0 +1,11 @@
+services:
+  taxi-pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./prefect:/app/prefect
+    environment:
+      - PREFECT_API_URL=http://localhost:4200/api
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    ports:
+      - "4200:4200"
