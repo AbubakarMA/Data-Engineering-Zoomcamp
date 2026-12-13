@@ -17,4 +17,5 @@ models:
       - name: vendor_id
         tests:
           - accepted_values:
-              values: [1, 2]
+              arguments:
+                values: [1, 2]

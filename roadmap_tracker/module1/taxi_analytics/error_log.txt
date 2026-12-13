@@ -1,0 +1,61 @@
+﻿[0m15:00:57  Running with dbt=1.12.8
+[0m15:00:57  [[33mWARNING[0m][DuplicateYAMLKeysDeprecation]: Deprecated functionality
+Duplicate key 'name' in "<unicode string>", line 38, column 1 in file `C:\Users\
+aluti\Data-Engineering-Zoomcamp\roadmap_tracker\module1\taxi_analytics\dbt_proje
+ct.yml`
+[0m15:00:57  Registered adapter: duckdb=1.11.1
+[0m15:00:58  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.taxi_analytics.example
+[0m15:00:58  Found 5 models, 5 data tests, 2 sources, 514 macros
+[0m15:00:58  
+[0m15:00:58  Concurrency: 1 threads (target='dev')
+[0m15:00:58  
+[0m15:00:58  1 of 5 START test accepted_values_fct_trips_vendor_id__999 ..................... [RUN]
+[0m15:00:59  1 of 5 FAIL 2 accepted_values_fct_trips_vendor_id__999 ......................... [[31mFAIL 2[0m in 0.10s]
+[0m15:00:59  2 of 5 START test not_null_dim_locations_location_id ........................... [RUN]
+[0m15:00:59  2 of 5 ERROR not_null_dim_locations_location_id ................................ [[31mERROR[0m in 0.04s]
+[0m15:00:59  3 of 5 START test not_null_fct_trips_trip_id ................................... [RUN]
+[0m15:00:59  3 of 5 PASS not_null_fct_trips_trip_id ......................................... [[32mPASS[0m in 0.02s]
+[0m15:00:59  4 of 5 START test unique_dim_locations_location_id ............................. [RUN]
+[0m15:00:59  4 of 5 ERROR unique_dim_locations_location_id .................................. [[31mERROR[0m in 0.02s]
+[0m15:00:59  5 of 5 START test unique_fct_trips_trip_id ..................................... [RUN]
+[0m15:00:59  5 of 5 PASS unique_fct_trips_trip_id ........................................... [[32mPASS[0m in 0.29s]
+[0m15:00:59  
+[0m15:00:59  Finished running 5 data tests in 0 hours 0 minutes and 0.83 seconds (0.83s).
+[0m15:00:59  
+[0m15:00:59  [31mCompleted with 3 errors, 0 partial successes, and 0 warnings:[0m
+[0m15:00:59  
+[0m15:00:59  [[31mERROR[0m]: in test accepted_values_fct_trips_vendor_id__999 (models\schema.yml)
+[0m15:00:59    Got 2 results, configured to fail if != 0
+[0m15:00:59  
+[0m15:00:59    compiled code at target\compiled\taxi_analytics\models\schema.yml\accepted_values_fct_trips_vendor_id__999.sql
+[0m15:00:59  
+[0m15:00:59  [[31mERROR[0m]: in test not_null_dim_locations_location_id (models\schema.yml)
+[0m15:00:59    Runtime Error in test not_null_dim_locations_location_id (models\schema.yml)
+  Binder Error: Referenced column "location_id" not found in FROM clause!
+  Candidate bindings: "zone_name"
+  
+  LINE 19: where location_id is null
+                 ^^^^^^^^^^^
+[0m15:00:59  
+[0m15:00:59    compiled code at target\compiled\taxi_analytics\models\schema.yml\not_null_dim_locations_location_id.sql
+[0m15:00:59  
+[0m15:00:59  [[31mERROR[0m]: in test unique_dim_locations_location_id (models\schema.yml)
+[0m15:00:59    Runtime Error in test unique_dim_locations_location_id (models\schema.yml)
+  Binder Error: Referenced column "location_id" not found in FROM clause!
+  Candidate bindings: "zone_name"
+  
+  LINE 20: where location_id is not null
+                 ^^^^^^^^^^^
+[0m15:00:59  
+[0m15:00:59    compiled code at target\compiled\taxi_analytics\models\schema.yml\unique_dim_locations_location_id.sql
+[0m15:00:59  
+[0m15:00:59  Done. PASS=2 WARN=0 ERROR=3 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5
+[0m15:00:59  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- DuplicateYAMLKeysDeprecation: 2 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.

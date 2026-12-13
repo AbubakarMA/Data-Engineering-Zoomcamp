@@ -1,0 +1,9 @@
+--- models/marts/dim_locations.sql (broken)
++++ models/marts/dim_locations.sql (fixed)
+@@ -1,5 +1,6 @@
+ SELECT DISTINCT
++    LocationID as location_id,
+     borough,
+     zone_name,
+     service_zone
+ FROM {{ ref('stg_taxi_zones') }}

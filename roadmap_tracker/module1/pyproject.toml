@@ -12,6 +12,9 @@ dependencies = [
     "pyarrow>=21.0.0",
     "dbt-core>=1.10.23",
     "dbt-duckdb>=1.10.0",
+    "openai>=2.48.0",
+    "python-dotenv>=1.2.1",
+    "groq>=1.0.0",
 ]
 
 [build-system]
