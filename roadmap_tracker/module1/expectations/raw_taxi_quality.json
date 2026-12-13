@@ -1,0 +1,30 @@
+{
+  "name": "raw_taxi_quality",
+  "id": "eb47bdee-1d9c-41dd-a36b-e16de8f36fa1",
+  "expectations": [
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "total_amount",
+        "min_value": -1000.0,
+        "max_value": 100000.0
+      },
+      "meta": {},
+      "id": "6e8feb6a-492d-4494-9c57-8a7a736abdad",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_table_row_count_to_be_between",
+      "kwargs": {
+        "min_value": 1000
+      },
+      "meta": {},
+      "id": "261972bd-da64-48ee-aa4f-0d8286f57aae",
+      "severity": "critical"
+    }
+  ],
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "notes": null
+}

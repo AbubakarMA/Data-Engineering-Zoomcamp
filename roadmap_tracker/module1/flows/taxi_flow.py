@@ -1,3 +1,5 @@
+from asyncio.log import logger
+
 from prefect import flow, task
 import duckdb
 import requests
@@ -84,3 +86,27 @@ def taxi_ingestion_flow(month: str = "2024-01"):
 if __name__ == "__main__":
     # Backfill February
     taxi_ingestion_flow(month="2024-02") 
+
+@task(name="Validate Data Quality")
+def validate_quality():
+    """Run Great Expectations checks on newly loaded data."""
+    import subprocess
+    from pathlib import Path
+    
+    project_root = Path(__file__).parent.parent
+    result = subprocess.run(
+        ["uv", "run", "python", "scripts/validate_data_quality.py"],
+        capture_output=True, text=True, cwd=str(project_root)
+    )
+    
+    if result.returncode != 0:
+        raise ValueError(f"Data quality check failed:\n{result.stderr}")
+    
+    logger.info("✅ All data quality checks passed")
+
+@flow(name="nyc-taxi-ingestion")
+def taxi_ingestion_flow(month: str = "2024-01"):
+    taxi_file = download_file(...)
+    zone_file = download_file(...)
+    load_to_duckdb(taxi_file, zone_file, month)
+    validate_quality()  # ← Quality gate blocks bad data from reaching marts
