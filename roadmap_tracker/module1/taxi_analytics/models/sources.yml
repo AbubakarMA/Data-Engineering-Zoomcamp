@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw_nyc
+    database: taxi_trips
+    schema: main
+    tables:
+      - name: raw_taxi_trips
+      - name: raw_taxi_zones

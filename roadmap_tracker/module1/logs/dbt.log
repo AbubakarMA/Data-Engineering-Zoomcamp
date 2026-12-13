@@ -1,0 +1,27 @@
+[0m02:04:19.873070 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000017AE1B392B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000017ADF50A490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000017AE569B890>]}
+
+
+============================== 02:04:19.913126 | 8f838323-6bdf-4afd-8890-dc914a431d4f ==============================
+[0m02:04:19.913126 [info ] [MainThread]: Running with dbt=1.12.8
+[0m02:04:19.914060 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\aluti\\.dbt', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt init taxi_analytics --skip-profile-setup', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'logs'}
+[0m02:04:20.001575 [debug] [MainThread]: Starter project path: C:\Users\aluti\Data-Engineering-Zoomcamp\roadmap_tracker\module1\.venv\Lib\site-packages\dbt\include\starter_project
+[0m02:04:20.025346 [info ] [MainThread]: Your new dbt project "taxi_analytics" was created!
+Initialized new project in C:\Users\aluti\Data-Engineering-Zoomcamp\roadmap_tracker\module1\taxi_analytics\taxi_analytics
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m02:04:20.026687 [debug] [MainThread]: Command `dbt init` succeeded at 02:04:20.026555 after 0.35 seconds
+[0m02:04:20.027069 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000017AE57F82B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000017AE57D2E70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000017AE5683680>]}
+[0m02:04:20.027484 [debug] [MainThread]: Flushing usage events
+[0m02:04:21.423450 [debug] [MainThread]: An error was encountered while trying to flush usage events
